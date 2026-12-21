@@ -1,0 +1,21 @@
+
+services:
+  app:
+    image: autodeploy-pro:1.0
+
+    ports:
+      - "127.0.0.1:8001:8000"
+
+    environment:
+      APP_ENV: production
+
+    env_file:
+      - .env
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL

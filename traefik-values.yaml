@@ -1,0 +1,44 @@
+
+deployment:
+  enabled: true
+  kind: Deployment
+  replicas: 1
+
+providers:
+  kubernetesGateway:
+    enabled: true
+    namespaces: []
+
+gateway:
+  enabled: true
+  listeners:
+    web:
+      port: 8000
+      hostname: ""
+      protocol: HTTP
+      namespacePolicy:
+        from: All
+
+gatewayClass:
+  enabled: true
+
+ports:
+  traefik:
+    enabled: true
+  web:
+    enabled: true
+    port: 8000
+    expose:
+      default: true
+    exposedPort: 80
+  websecure:
+    enabled: false
+
+service:
+  enabled: true
+  spec:
+    type: ClusterIP
+
+rbac:
+  enabled: true
+  namespaced: false

@@ -35,6 +35,10 @@ jobs:
         run: |
           pytest -v --cov=app --cov-report=term-missing
 
+      - name: Run Bandit security scan
+        run: |
+          bandit -r app -ll
+
   helm-validation:
     name: Helm Chart Validation
     runs-on: ubuntu-latest
@@ -53,3 +57,42 @@ jobs:
       - name: Validate Helm templates
         run: |
           helm template autodeploy helm/autodeploy-pro
+
+  secret-scanning:
+    name: Gitleaks Secret Detection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false
+
+  container-security:
+    name: Trivy Container Vulnerability Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build hardened Docker image
+        run: |
+          docker build -t autodeploy-pro:ci .
+
+      - name: Scan Docker image with Trivy
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 \
+            image \
+            --scanners vuln \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            autodeploy-pro:ci

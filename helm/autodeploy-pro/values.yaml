@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: autodeploy-pro
-  tag: "1.0"
+  tag: "1.3"
   pullPolicy: Never
 
 service:

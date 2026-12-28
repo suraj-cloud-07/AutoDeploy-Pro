@@ -1,0 +1,3 @@
+project_name = "AutoDeploy Pro - Production Lab"
+environment  = "testing"
+milestone    = "M8 - Variable Testing"

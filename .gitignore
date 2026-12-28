@@ -1,23 +1,45 @@
+# Python virtual environments
 .venv/
 venv/
+
+# Python cache and build files
 __pycache__/
 *.py[cod]
-.pytest_cache/
-.coverage
-htmlcov/
-.env
-.env.*
-*.log
-.DS_Store
-# Python build artifacts
 *.egg-info/
 build/
 dist/
 
-# Additional test and lint caches
+# Testing and linting
+.pytest_cache/
+.coverage
+htmlcov/
 .tox/
 .mypy_cache/
 .ruff_cache/
 
-# Environment-specific files
+# Environment and secrets
+.env
+.env.*
 !.env.example
+
+# Logs and OS files
+*.log
+.DS_Store
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Local Terraform CLI configuration
+.terraformrc
+terraform.rc

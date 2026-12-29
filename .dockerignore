@@ -5,10 +5,20 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+
 .git/
 .github/
+
 .env
 .env.*
+
+# Let's Encrypt certificates and private keys
+certbot/
+
+# Production runtime configuration (not needed in app image)
+compose.prod.yaml
+nginx/
+
 *.log
 screenshots/
 docs/

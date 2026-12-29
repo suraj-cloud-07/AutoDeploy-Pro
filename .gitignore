@@ -22,6 +22,9 @@ htmlcov/
 .env.*
 !.env.example
 
+# Let's Encrypt certificates, account data and challenges
+certbot/
+
 # Logs and OS files
 *.log
 .DS_Store
